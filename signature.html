@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MhSowrove Signature — SVG & Transparent PNG Exporter</title>
+  <style>
+    * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body {
+      margin: 0;
+      padding: 24px;
+      background: #0f172a;
+      color: #f8fafc;
+      display: flex;
+      justify-content: center;
+    }
+    .container {
+      width: 100%;
+      max-width: 900px;
+      background: #1e293b;
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    }
+    h1 { margin-top: 0; font-size: 1.35rem; color: #38bdf8; }
+    .preview-box {
+      height: 280px;
+      border-radius: 10px;
+      border: 2px solid #334155;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      margin-bottom: 18px;
+      /* Transparency checkerboard */
+      background-color: #ffffff;
+      background-image:
+        linear-gradient(45deg, #cbd5e1 25%, transparent 25%),
+        linear-gradient(-45deg, #cbd5e1 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #cbd5e1 75%),
+        linear-gradient(-45deg, transparent 75%, #cbd5e1 75%);
+      background-size: 20px 20px;
+      background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+    }
+    .preview-box.dark-checker {
+      background-color: #0a192f;
+      background-image:
+        linear-gradient(45deg, #1e293b 25%, transparent 25%),
+        linear-gradient(-45deg, #1e293b 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #1e293b 75%),
+        linear-gradient(-45deg, transparent 75%, #1e293b 75%);
+    }
+    .preview-box svg {
+      width: 100%;
+      height: 100%;
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      background: #0f172a;
+      padding: 14px;
+      border-radius: 8px;
+    }
+    .group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    button {
+      border: none;
+      padding: 9px 14px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    button:hover { opacity: 0.9; }
+    .swatch { color: #fff; border: 1px solid rgba(255,255,255,0.25); }
+    .swatch-white { background: #ffffff; color: #0f172a; }
+    .btn-svg { background: #3b82f6; color: #ffffff; }
+    .btn-png { background: #10b981; color: #052e16; }
+    select {
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid #475569;
+      padding: 8px 10px;
+      border-radius: 6px;
+      font-size: 13px;
+    }
+    textarea {
+      width: 100%;
+      height: 150px;
+      margin-top: 16px;
+      background: #0f172a;
+      color: #94a3b8;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 10px;
+      font-family: Consolas, monospace;
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>MhSowrove Signature — Fixed SVG & Transparent PNG Exporter</h1>
+
+    <div id="previewBox" class="preview-box"></div>
+
+    <div class="toolbar">
+      <div class="group">
+        <button class="swatch" style="background:#C8102E" onclick="setColor('#C8102E', 'red', false)">Red</button>
+        <button class="swatch" style="background:#0A192F" onclick="setColor('#0A192F', 'navy-blue', false)">Navy Blue</button>
+        <button class="swatch" style="background:#111111" onclick="setColor('#111111', 'black', false)">Black</button>
+        <button class="swatch" style="background:#D4AF37" onclick="setColor('#D4AF37', 'gold', true)">Gold</button>
+        <button class="swatch swatch-white" onclick="setColor('#FFFFFF', 'white', true)">White</button>
+      </div>
+
+      <div class="group">
+        <select id="scaleSelect">
+          <option value="2">2x HD (1640 × 600)</option>
+          <option value="4" selected>4x Print Ultra-HD (3280 × 1200)</option>
+        </select>
+        <button class="btn-svg" onclick="downloadSVG()">Download .SVG</button>
+        <button class="btn-png" onclick="downloadPNG()">Download Transparent .PNG</button>
+      </div>
+    </div>
+
+    <textarea id="svgCode" oninput="renderFromTextarea()"></textarea>
+  </div>
+
+  <script>
+    let currentColorName = 'red';
+    const previewBox = document.getElementById('previewBox');
+    const svgCode = document.getElementById('svgCode');
+
+    function buildSvgMarkup(hex) {
+      return `<svg xmlns="http://w3.org" viewBox="0 0 820 300" width="820" height="300">
+  <g fill="none" stroke="${hex}" stroke-linecap="round" stroke-linejoin="round">
+    <path stroke-width="6.5" d="M 395 62 C 365 55, 330 68, 342 84 C 358 104, 412 118, 405 158 C 396 208, 255 262, 138 242 C 78 232, 85 186, 175 158 C 245 136, 332 132, 388 134" />
+    <path stroke-width="6.5" d="M 418 134 C 505 128, 635 128, 725 144 C 742 147, 745 154, 736 160" />
+    <path stroke-width="5.2" d="M 314 176 L 322 148 L 330 168 L 341 148 L 345 174 C 349 162, 355 142, 358 140 C 356 154, 353 168, 353 174 C 358 164, 365 162, 368 171 C 371 177, 385 175, 412 174" />
+    <circle cx="426" cy="173" r="3.2" fill="${hex}" stroke="none" />
+    <path stroke-width="5.2" d="M 448 166 C 440 166, 438 176, 446 176 C 454 176, 456 166, 448 166 C 455 168, 461 167, 464 166 C 464 173, 467 176, 471 174 C 474 172, 476 167, 477 166 C 478 173, 481 176, 485 174 C 489 171, 491 166, 492 165 C 495 165, 497 168, 497 175 C 499 168, 504 165, 509 166 C 514 166, 512 176, 519 176 C 525 176, 527 166, 520 166 C 514 166, 514 174, 522 175 C 528 175, 532 167, 534 165 C 536 172, 539 176, 543 175 C 547 173, 550 167, 552 165 C 556 169, 563 171, 569 168 C 573 166, 571 162, 566 164 C 561 166, 561 175, 572 175 C 584 175, 602 174, 616 174" />
+  </g>
+</svg>`;
+    }
+
+    function setColor(hex, name, useDarkPreview) {
+      currentColorName = name;
+      previewBox.classList.toggle('dark-checker', useDarkPreview);
+      const markup = buildSvgMarkup(hex);
+      svgCode.value = markup;
+      previewBox.innerHTML = markup;
+    }
+
+    function renderFromTextarea() {
+      previewBox.innerHTML = svgCode.value;
+    }
+
+    function downloadSVG() {
+      const blob = new Blob([svgCode.value], { type: 'image/svg+xml;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `MhSowrove-${currentColorName}.svg`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function downloadPNG() {
+      const scale = parseInt(document.getElementById('scaleSelect').value, 10);
+      const svgEl = previewBox.querySelector('svg');
+      if (!svgEl) return;
+
+      const w = 820 * scale;
+      const h = 300 * scale;
+
+      const clone = svgEl.cloneNode(true);
+      clone.setAttribute('xmlns', 'http://w3.org');
+      clone.setAttribute('width', w);
+      clone.setAttribute('height', h);
+
+      const svgString = new XMLSerializer().serializeToString(clone);
+      const svgBase64 = 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(svgString)));
+
+      const img = new Image();
+      img.onload = function () {
+        const canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        ctx.clearRect(0, 0, w, h);
+        ctx.drawImage(img, 0, 0, w, h);
+
+        canvas.toBlob(function (blob) {
+          const pngUrl = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = pngUrl;
+          a.download = `MhSowrove-${currentColorName}-transparent.png`;
+          a.click();
+          URL.revokeObjectURL(pngUrl);
+        }, 'image/png');
+      };
+      img.src = svgBase64;
+    }
+
+    // Initialize with Red
+    setColor('#C8102E', 'red', false);
+  </script>
+</body>
+</html>
